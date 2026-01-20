@@ -1,0 +1,150 @@
+# 🌍 DEPLOYMENT GUIDE - NexGen Agency
+
+## **STEP 1: Install Git**
+Download from: https://git-scm.com/download/win
+- Click "Next" multiple times
+- Restart your computer after installation
+
+---
+
+## **STEP 2: Setup Git Locally**
+
+Open PowerShell in your project folder and run:
+
+```powershell
+cd "c:\Users\UKR\Desktop\web_project"
+git init
+git config user.name "Your Name"
+git config user.email "your.email@gmail.com"
+git add .
+git commit -m "Initial commit - NexGen Agency Website"
+```
+
+---
+
+## **STEP 3: Create GitHub Account & Repository**
+
+1. Go to: https://github.com/signup
+2. Create free account
+3. After login, go to: https://github.com/new
+4. **Repository name**: `nexgen-agency`
+5. **Description**: `NexGen Digital Agency Website with MongoDB`
+6. Click **"Create Repository"**
+
+---
+
+## **STEP 4: Push Code to GitHub**
+
+After creating repository, GitHub will show commands. Run in PowerShell:
+
+```powershell
+git remote add origin https://github.com/YOUR_USERNAME/nexgen-agency.git
+git branch -M main
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME` with your GitHub username!
+
+---
+
+## **STEP 5: Deploy on Railway**
+
+1. Go to: https://railway.app
+2. Click **"New Project"**
+3. Select **"Deploy from GitHub repo"**
+4. **Authorize Railway** with GitHub
+5. Select repository: **nexgen-agency**
+6. Click **"Deploy"**
+
+### Add Environment Variable:
+1. Go to **Variables** tab
+2. Add:
+   - **Key**: `MONGO_URI`
+   - **Value**: `mongodb+srv://arbinukheda1234_db_user:yphECDnw0n1S8v91@cluster0.fzgcdsx.mongodb.net/?appName=Cluster0`
+3. Click **"Redeploy"**
+
+---
+
+## **STEP 6: Get Your Live URL**
+
+Railway will show your live URL like:
+```
+https://nexgen-agency-production.up.railway.app
+```
+
+---
+
+## **STEP 7: Update API URLs**
+
+In your project files, update the API constant:
+
+### **In index.html** (Line ~843):
+Change:
+```javascript
+const API = 'http://localhost:3000/api';
+```
+
+To:
+```javascript
+const API = 'https://nexgen-agency-production.up.railway.app/api';
+```
+
+### **In admin.html** (Line ~695):
+Change:
+```javascript
+const res = await fetch(`http://localhost:3000${endpoint}`, {
+const res = await fetch('http://localhost:3000/api/stats', {
+```
+
+To:
+```javascript
+const res = await fetch(`https://nexgen-agency-production.up.railway.app${endpoint}`, {
+const res = await fetch('https://nexgen-agency-production.up.railway.app/api/stats', {
+```
+
+### **Push Updated Code:**
+```powershell
+git add .
+git commit -m "Update API URLs for production"
+git push origin main
+```
+
+Railway will automatically redeploy! 🚀
+
+---
+
+## **STEP 8: Test Your Live Website**
+
+1. Go to your Railway URL
+2. Add a job in admin panel
+3. Check if it appears on main website
+4. ✅ All working!
+
+---
+
+## **TROUBLESHOOTING**
+
+### Database not connecting?
+- Check MongoDB Atlas IP whitelist: https://account.mongodb.com/account/login
+- Add `0.0.0.0/0` to allow all IPs
+
+### Site shows error?
+- Check Railway Logs (Build & Deploy tabs)
+- Make sure all files are pushed to GitHub
+
+### API not working?
+- Open browser console (F12)
+- Check Network tab for 404 errors
+- Verify API URL is correct
+
+---
+
+## **Summary**
+
+✅ Git installed & configured
+✅ Code pushed to GitHub
+✅ Deployed on Railway
+✅ API URLs updated
+✅ Live website at Railway URL! 🌍
+
+Your website is now live for the whole world to see! 🎉

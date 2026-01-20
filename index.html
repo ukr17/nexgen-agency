@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexGen | Digital Agency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #00ff88;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        /* Utils */
+        section {
+            padding: 80px 10%;
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out 0.2s forwards;
+        }
+
+        h2 span {
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            position: relative;
+        }
+
+        h2 span::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            animation: slideInRight 0.8s ease-out forwards;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            background: var(--accent);
+            color: black;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 5%;
+            background: rgba(0, 0, 0, 0.8);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            animation: slideInDown 0.6s ease-out;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: slideInLeft 0.6s ease-out;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            animation: slideInRight 0.6s ease-out;
+            white-space: nowrap;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            margin-top: 80px;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            background: radial-gradient(circle, #1a1a1a 0%, #000 70%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            top: 20%;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: 10%;
+            left: -50px;
+            animation: float 8s ease-in-out 1s infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            position: relative;
+            z-index: 1;
+            line-height: 1.2;
+        }
+
+        .hero span {
+            color: var(--accent);
+            display: block;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .hero p {
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            font-size: 1.2rem;
+            opacity: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .btn {
+            animation: fadeInUp 1s ease-out 0.7s forwards;
+            opacity: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Services Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 30px;
+            border: 1px solid #333;
+            border-radius: 10px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease-out backwards;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .card:nth-child(4) {
+            animation-delay: 0.8s;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.2);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .card:nth-child(2) i {
+            animation-delay: 0.5s;
+        }
+
+        .card:nth-child(3) i {
+            animation-delay: 1s;
+        }
+
+        .card:nth-child(4) i {
+            animation-delay: 1.5s;
+        }
+
+        .card h3 {
+            transition: all 0.3s ease;
+            color: white;
+        }
+
+        .card:hover h3 {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Job Card Animations */
+        .job-card {
+            border-left: 4px solid var(--accent);
+            background: #111;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideInLeft 0.6s ease-out backwards;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .job-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .job-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateX(10px);
+            background: #1a1a1a;
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.2);
+        }
+
+        .job-card h3 {
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover h3 {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        /* Contact Form Animations */
+        input,
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        input:nth-of-type(1),
+        textarea:nth-of-type(1) {
+            animation-delay: 0.2s;
+        }
+
+        input:nth-of-type(2),
+        textarea:nth-of-type(2) {
+            animation-delay: 0.4s;
+        }
+
+        textarea {
+            animation-delay: 0.6s;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #2a2a2a;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        input:focus::placeholder,
+        textarea:focus::placeholder {
+            color: var(--accent);
+        }
+
+        /* ======================== RESPONSIVE DESIGN ======================== */
+
+        /* Tablets and smaller screens (1024px and below) */
+        @media (max-width: 1024px) {
+            section {
+                padding: 60px 8%;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        /* Tablets (768px - 1024px) */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: rgba(0, 0, 0, 0.95);
+                flex-direction: column;
+                gap: 0;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                backdrop-filter: blur(10px);
+            }
+
+            .nav-links.active {
+                max-height: 500px;
+            }
+
+            .nav-links a {
+                padding: 15px 20px;
+                border-bottom: 1px solid #333;
+                animation: none;
+                margin: 0;
+            }
+
+            .nav-links .btn {
+                margin: 10px 20px;
+                width: auto;
+            }
+
+            section {
+                padding: 50px 5%;
+            }
+
+            .hero {
+                margin-top: 60px;
+                padding: 40px 20px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 40px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .job-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .job-card .btn {
+                width: 100%;
+            }
+
+            input,
+            textarea {
+                padding: 12px;
+                font-size: 16px;
+            }
+        }
+
+        /* Mobile phones (480px - 768px) */
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            nav {
+                padding: 12px 4%;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .hamburger span {
+                width: 20px;
+                height: 2.5px;
+            }
+
+            section {
+                padding: 40px 5%;
+            }
+
+            .hero {
+                margin-top: 60px;
+                height: auto;
+                min-height: 80vh;
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+                line-height: 1.3;
+            }
+
+            .hero p {
+                font-size: 0.95rem;
+                margin-bottom: 20px;
+            }
+
+            .hero::before {
+                width: 250px;
+                height: 250px;
+                right: -80px;
+                top: 10%;
+            }
+
+            .hero::after {
+                width: 200px;
+                height: 200px;
+                left: -60px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 30px;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+            }
+
+            .card {
+                padding: 15px;
+                border-radius: 8px;
+            }
+
+            .card i {
+                font-size: 1.5rem;
+            }
+
+            .job-card {
+                padding: 15px;
+                border-left-width: 3px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+                border-radius: 5px;
+            }
+
+            input,
+            textarea {
+                padding: 12px;
+                margin-bottom: 8px;
+                font-size: 16px;
+                border-radius: 5px;
+            }
+
+            form {
+                max-width: 100% !important;
+            }
+        }
+
+        /* Very small phones (below 375px) */
+        @media (max-width: 375px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            .card i {
+                font-size: 1.3rem;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">NexGen.Agency</div>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#services">Services</a>
+            <a href="#work">Work</a>
+            <a href="#careers">Careers</a>
+            <a href="#contact" class="btn">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>We Build Digital <br> <span>Experiences That Sell.</span></h1>
+        <p>Full-Stack Development, Data Analytics & AI Automation.</p>
+        <br>
+        <a href="#contact" class="btn">Get Free Consultation</a>
+    </section>
+
+    <section id="services">
+        <h2><span>Our Expertise</span></h2>
+        <div class="grid">
+            <div class="card"><i class="fas fa-code"></i>
+                <h3>Web Development</h3>
+                <p>High-performance websites using React & Node.js.</p>
+            </div>
+            <div class="card"><i class="fas fa-chart-line"></i>
+                <h3>Data Analytics</h3>
+                <p>Excel Dashboards, VBA Automation & Python Analysis.</p>
+            </div>
+            <div class="card"><i class="fas fa-robot"></i>
+                <h3>AI Automation</h3>
+                <p>Automate repetitive business tasks with AI.</p>
+            </div>
+            <div class="card"><i class="fas fa-search"></i>
+                <h3>SEO & Growth</h3>
+                <p>Rank higher on Google and get more leads.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="work">
+        <h2><span>Our Recent Work</span></h2>
+        <div class="grid" id="portfolio-grid">
+            <p>Loading Projects...</p>
+        </div>
+    </section>
+
+    <section id="testimonials" style="background: #111;">
+        <h2><span>Client Success Stories</span></h2>
+        <div class="grid" id="review-grid">
+            <p>Loading Reviews...</p>
+        </div>
+    </section>
+
+    <section id="careers">
+        <h2><span>Join Our Team</span></h2>
+        <div id="job-list">
+            <p>Loading Openings...</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2><span>Start Your Project</span></h2>
+        <form id="contact-form" style="max-width: 600px; margin: auto;">
+            <input id="name" placeholder="Your Name" required>
+            <input id="email" placeholder="Your Email" required>
+            <textarea id="msg" rows="5" placeholder="Tell us about your project requirements..." required></textarea>
+            <button class="btn" style="width: 100%;">Send Message</button>
+        </form>
+    </section>
+
+    <script>
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav')) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Detect environment and set API URL
+        const API = window.location.hostname === 'localhost' 
+            ? 'http://localhost:3000/api'
+            : `${window.location.origin}/api`;
+        
+        console.log('🔗 API URL:', API);
+
+        // 1. Fetch Projects
+        fetch(`${API}/projects`)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('portfolio-grid');
+                if (data.length) container.innerHTML = '';
+                data.forEach(proj => {
+                    container.innerHTML += `
+                        <div class="card">
+                            <div style="height: 150px; background: #333; margin-bottom: 15px; display:flex; align-items:center; justify-content:center; color:#555;">Image Placeholder</div>
+                            <small style="color: var(--accent)">${proj.category}</small>
+                            <h3>${proj.title}</h3>
+                            <a href="${proj.link}" target="_blank" style="color:white">View Live -></a>
+                        </div>`;
+                });
+            });
+
+        // 2. Fetch Reviews
+        fetch(`${API}/testimonials`)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('review-grid');
+                if (data.length) container.innerHTML = '';
+                data.forEach(rev => {
+                    container.innerHTML += `
+                        <div class="card" style="font-style: italic;">
+                            <p>"${rev.feedback}"</p>
+                            <h4 style="margin-top:15px; color: var(--accent)">- ${rev.clientName}, ${rev.city}</h4>
+                        </div>`;
+                });
+            });
+
+        // 3. Fetch Jobs
+        fetch(`${API}/jobs`)
+            .then(res => res.json())
+            .then(data => {
+                const container = document.getElementById('job-list');
+                if (data.length) container.innerHTML = '';
+                else container.innerHTML = '<p style="text-align:center">No open positions currently.</p>';
+
+                data.forEach(job => {
+                    container.innerHTML += `
+                        <div class="job-card">
+                            <div>
+                                <h3>${job.title}</h3>
+                                <p style="color:gray; font-size:0.9rem">${job.location} | Exp: ${job.experience}</p>
+                            </div>
+                            <button class="btn" onclick="alert('Please email your CV to hr@nexgen.agency')">Apply Now</button>
+                        </div>`;
+                });
+            });
+
+        // 4. Contact Form
+        document.getElementById('contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('msg').value
+            };
+            await fetch(`${API}/send-message`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+            alert("Message Sent! We will contact you soon.");
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>
